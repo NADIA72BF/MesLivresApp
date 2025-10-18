@@ -1,0 +1,43 @@
+<div class="container">
+  <div>
+    <h2>Ajouter un Livre :</h2>
+  </div>
+  <form>
+    <div hidden class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Produit</label>
+      <input type="text" [(ngModel)]="newBook.idBook" name="idBook" class="form-control">
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Produit</label>
+      <input type="text" [(ngModel)]="newBook.nomBook" name="nomBook" class="form-control">
+    </div>
+
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix Produit</label>
+      <input type="number" [(ngModel)]="newBook.prixBook" name="prixBook" class="form-control">
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date création</label>
+      <input type="date" [(ngModel)]="newBook.dateBook" name="dateCreation" class="form-control">
+    </div>
+
+     <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Type</label>
+      <select class="form-control form-control-lg" id="idT" name="idT" [(ngModel)]="newIdT">
+        @for(t of types; track t.idT){
+          <option [value]="t.idT"> {{t.nomType}} </option>
+        }
+      </select>
+    </div> 
+
+    <div class="mt-2">
+      <button type="submit" (click)="addBook()" class="btn btn-success">Ajouter</button>
+    </div>
+
+    <div>
+      {{ message }}
+    </div>
+  </form>
+</div>
