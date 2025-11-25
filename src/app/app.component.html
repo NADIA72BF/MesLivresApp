@@ -21,8 +21,9 @@
             <li><a class="dropdown-item" routerLink="/books">Lister</a></li>
             @if (authService.isAdmin()) {
             <li><a class="dropdown-item" routerLink="/add-book">Ajouter</a></li>
+             <li><a class="dropdown-item" routerLink="/updateBook">Modifier</a></li>
             }
-            <li><a class="dropdown-item" routerLink="/updateBook">Modifier</a></li>
+           
             <li>
               <hr class="dropdown-divider">
             </li>

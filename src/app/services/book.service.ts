@@ -3,8 +3,8 @@ import { Book } from '../model/book.model';
 import { Type } from '../model/type.model';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { apiURL } from '../config';
-import { environment } from '../environments/environment';
+
+import { AuthService } from './auth.service';
 import { typeWrapped } from '../model/typeWrapped.model';
 
 const httpOptions = {
@@ -15,55 +15,48 @@ const httpOptions = {
   providedIn: 'root'
 })
 export class BookService {
-
+  apiURL: string = 'http://localhost:8081/livres/api';
+  apiURLT: string = 'http://localhost:8081/livres/t';
 
   books!: Book[];//tableau de livre
   //types : Type[] ;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,
+    private authService: AuthService
+  ) { }
 
   listBooks(): Observable<Book[]> {
-    return this.http.get<Book[]>(environment.apiURL);
+    return this.http.get<Book[]>(this.apiURL + "/all");
   }
-
-
   addBook(b: Book): Observable<Book> {
-    return this.http.post<Book>(environment.apiURL, b, httpOptions);
+    return this.http.post<Book>(this.apiURL + "/addbook", b);
   }
-
   DeleteBook(id: number) {
-    const url = `${environment.apiURL}/${id}`;
-    return this.http.delete(url, httpOptions);
+    const url = `${this.apiURL}/delbook/${id}`;
+    return this.http.delete(url);
   }
-  //ou Bien
-  /* this.books.forEach((cur, index) => {
-  if(prod.idBook === cur.id!book) {
-  this.books.splice(index, 1);
-  }
-  }); */
-
   consulterBook(id: number): Observable<Book> {
-    const url = `${environment.apiURL}/${id}`;
+    const url = `${this.apiURL}/getbyid/${id}`;
     return this.http.get<Book>(url);
   }
   updateBook(b: Book): Observable<Book> {
-    return this.http.put<Book>(environment.apiURL, b, httpOptions);
+    return this.http.put<Book>(this.apiURL + "/updatebook", b);
   }
 
 
   listeTypes(): Observable<typeWrapped> {
-    return this.http.get<typeWrapped>(environment.apiURLT);
+    return this.http.get<typeWrapped>(this.apiURLT);
   }
-  rechercherParType(idT: number): Observable<Book[]> {
-    const url = `${environment.apiURL}/bookType/${idT}`;
+  rechercherParType(idt: number): Observable<Book[]> {
+    const url = `${this.apiURL}/bookType/${idt}`;
     return this.http.get<Book[]>(url);
   }
   rechercherParNom(nom: string): Observable<Book[]> {
-    const url = `${environment.apiURL}/booksByName/${nom}`;
+    const url = `${this.apiURL}/prodsByName/${nom}`;
     return this.http.get<Book[]>(url);
   }
   AddType(t: Type): Observable<Type> {
-    return this.http.post<Type>(environment.apiURLT, t, httpOptions);
+    return this.http.post<Type>(this.apiURLT, t, httpOptions);
   }
 
 

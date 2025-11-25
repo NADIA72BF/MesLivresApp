@@ -25,7 +25,7 @@
             <td>{{ book.nomBook }}</td>
             <td>{{ book.prixBook }}</td>
             <td>{{ book.dateBook | date:'dd/MM/yyyy' }}</td>
-            <td>{{ book.type.nomType }}</td>
+            <td>{{  book.type.nomType || '—' }}</td>
             @if (authService.isAdmin()) {
             <td><a class="btn btn-danger" (click)="DeleteBook(book)">Supprimer</a></td>
             <td><a class="btn btn-success" [routerLink]="['/updateBook', book.idBook]">Modifier</a></td>
