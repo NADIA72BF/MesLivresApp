@@ -17,8 +17,9 @@ export class RegisterComponent implements OnInit {
   confirmPassword?: string;
   myForm!: FormGroup;
   err: any;
+  loading: boolean = false;
   constructor(private formBuilder: FormBuilder, private authService: AuthService,
-    private router:Router,private toastr: ToastrService) { }
+    private router:Router) { }
   ngOnInit(): void {
     this.myForm = this.formBuilder.group({
       username: ['', [Validators.required]],
@@ -28,16 +29,18 @@ export class RegisterComponent implements OnInit {
     });
   }
   onRegister() {
+    this.loading = true;
     this.authService.registerUser(this.user).subscribe({
       next: (res) => {
         this.authService.setRegistredUser(this.user);
-        //alert("veillez confirmer votre email");
-        this.toastr.success('veillez confirmer votre email', 'Confirmation');
+        this.loading = false;
+        alert("veillez confirmer votre email");
         this.router.navigate(["/verifEmail"]);
         alert("veuillez confirmer votre email");
         // this.router.navigate(["/verifEmail",this.user.email]);
       },
       error: (err: any) => {
+        this.loading = false;
         if (err.status = 400) {
           this.err = err.error.message;
         } else {
